@@ -1,74 +1,44 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Volume2, VolumeX, Sparkles } from "lucide-react";
-import "./App.css";
+import { Volume2, VolumeX, Heart, Sparkles } from "lucide-react";
 
-function Rose({ x, y, scale = 1, rotate = 0 }) {
+function Rose({ x, y, scale = 1, rotate = 0, color = "#ec7895" }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${rotate}) scale(${scale})`}>
       <path
-        d="M0 5 C-5 35 -9 58 -4 85"
-        stroke="#496D4B"
+        d="M0 5 Q-5 45 0 100"
+        stroke="#557c50"
         strokeWidth="3"
         fill="none"
       />
-      <path
-        d="M-3 48 Q-35 22 -38 51 Q-22 68 -3 48"
-        fill="#648D61"
-        stroke="#385D43"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M-4 62 Q23 34 32 55 Q18 75 -4 62"
-        fill="#789C68"
-        stroke="#385D43"
-        strokeWidth="1.5"
-      />
+      <path d="M-2 48 Q-34 24 -35 48 Q-20 68 -2 48" fill="#719b69" />
+      <path d="M0 68 Q28 39 34 58 Q20 78 0 68" fill="#507d50" />
 
-      <g transform="translate(0 -8)">
-        <ellipse cx="0" cy="-13" rx="13" ry="18" fill="#E85C79" />
+      <g>
+        <ellipse cx="0" cy="-12" rx="12" ry="17" fill={color} />
         <ellipse
-          cx="-12"
-          cy="-3"
+          cx="-11"
+          cy="-4"
           rx="12"
-          ry="17"
-          fill="#F27B91"
-          transform="rotate(-35 -12 -3)"
+          ry="16"
+          fill="#f69aab"
+          transform="rotate(-35 -11 -4)"
         />
         <ellipse
-          cx="12"
-          cy="-3"
+          cx="11"
+          cy="-4"
           rx="12"
-          ry="17"
-          fill="#D83F65"
-          transform="rotate(35 12 -3)"
+          ry="16"
+          fill="#c83e64"
+          transform="rotate(35 11 -4)"
         />
-        <ellipse
-          cx="-8"
-          cy="8"
-          rx="12"
-          ry="14"
-          fill="#F58DA0"
-          transform="rotate(-30 -8 8)"
-        />
-        <ellipse
-          cx="8"
-          cy="8"
-          rx="12"
-          ry="14"
-          fill="#EA6782"
-          transform="rotate(30 8 8)"
-        />
+        <ellipse cx="-8" cy="7" rx="12" ry="13" fill="#ed7590" />
+        <ellipse cx="8" cy="7" rx="12" ry="13" fill="#db5878" />
+        <path d="M-8 3 Q-9 -13 2 -15 Q14 -6 7 6 Q-1 14 -8 3" fill="#a92f53" />
         <path
-          d="M-8 5 Q-12 -10 0 -15 Q13 -8 7 5 Q0 14 -8 5"
-          fill="#B72F52"
-          stroke="#F7A1AD"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M-3 -3 Q0 -10 5 -5"
+          d="M-3 -5 Q2 -12 7 -5"
           fill="none"
-          stroke="#FFB3BD"
+          stroke="#ffb9c7"
           strokeWidth="2"
         />
       </g>
@@ -76,307 +46,337 @@ function Rose({ x, y, scale = 1, rotate = 0 }) {
   );
 }
 
-function Bouquet() {
+function FlowerBouquet() {
   return (
-    <svg
-      viewBox="0 0 340 330"
-      className="bouquet-svg"
-      role="img"
-      aria-label="A beautiful bouquet of pink and red roses"
-    >
+    <svg viewBox="0 0 360 350" className="w-full h-full overflow-visible">
       <defs>
-        <radialGradient id="roseGlow">
-          <stop stopColor="#F77C9B" stopOpacity=".45" />
-          <stop offset="1" stopColor="#F77C9B" stopOpacity="0" />
+        <radialGradient id="flowerGlow">
+          <stop stopColor="#ef789a" stopOpacity=".35" />
+          <stop offset="1" stopColor="#ef789a" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#E9C6C5" />
-          <stop offset="1" stopColor="#9C747C" />
+        <linearGradient id="wrap" x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#f3d7d0" />
+          <stop offset="1" stopColor="#95616c" />
         </linearGradient>
       </defs>
 
-      <ellipse cx="170" cy="150" rx="145" ry="135" fill="url(#roseGlow)" />
+      <ellipse cx="180" cy="155" rx="160" ry="155" fill="url(#flowerGlow)" />
 
-      <g className="flower-heads">
-        <Rose x={105} y={92} scale={1.05} rotate={-12} />
-        <Rose x={165} y={62} scale={1.2} rotate={8} />
-        <Rose x={230} y={93} scale={1.1} rotate={15} />
-        <Rose x={72} y={143} scale={0.85} rotate={-18} />
-        <Rose x={265} y={147} scale={0.9} rotate={20} />
-        <Rose x={140} y={140} scale={1} rotate={-5} />
-        <Rose x={202} y={148} scale={0.95} rotate={12} />
+      <g className="flower-sway">
+        <Rose x={105} y={105} scale={1} rotate={-12} />
+        <Rose x={175} y={65} scale={1.2} rotate={5} color="#f18aa3" />
+        <Rose x={250} y={105} scale={1} rotate={14} color="#d94e72" />
+        <Rose x={75} y={165} scale={0.85} rotate={-15} />
+        <Rose x={275} y={165} scale={0.85} rotate={15} />
+        <Rose x={140} y={165} scale={0.95} rotate={-5} color="#e55c7d" />
+        <Rose x={210} y={165} scale={0.95} rotate={8} />
       </g>
 
-      <g className="wrapping">
-        <path
-          d="M65 150 L170 305 L275 150 L230 176 L170 145 L110 176 Z"
-          fill="url(#paper)"
-          stroke="#E9C6C5"
-          strokeWidth="2"
-        />
-        <path
-          d="M65 150 Q115 188 170 145 Q225 188 275 150"
-          fill="none"
-          stroke="#F7D9D8"
-          strokeWidth="3"
-        />
-        <path
-          d="M170 220 L170 305"
-          stroke="#F4D4D3"
-          strokeWidth="2"
-          opacity=".5"
-        />
-        <path
-          d="M170 244 C125 220 120 250 170 255 C220 220 220 250 170 255"
-          fill="#A65B72"
-          stroke="#E6A5AF"
-          strokeWidth="2"
-        />
-      </g>
+      <path
+        d="M65 155 L180 325 L295 155 Q235 193 180 160 Q120 193 65 155"
+        fill="url(#wrap)"
+        stroke="#f5d8d5"
+        strokeWidth="2"
+      />
+      <path
+        d="M180 220 C120 180 115 255 180 252 C245 180 245 255 180 252"
+        fill="#b86a7e"
+        stroke="#f0b6c0"
+        strokeWidth="2"
+      />
+      <path d="M180 250 L180 315" stroke="#f5d8d5" strokeWidth="3" />
     </svg>
   );
 }
 
-function GiftBox({ onOpen }) {
+function GiftBox({ onClick }) {
   return (
     <motion.button
-      className="gift-button"
-      onClick={onOpen}
-      whileHover={{ scale: 1.06, y: -5 }}
-      whileTap={{ scale: 0.95 }}
-      aria-label="Open your present"
+      onClick={onClick}
+      aria-label="Unbox your present"
+      whileHover={{ scale: 1.07, y: -7 }}
+      whileTap={{ scale: 0.94 }}
+      className="group relative mt-10 flex flex-col items-center cursor-pointer"
     >
-      <div className="gift">
-        <div className="gift-lid">
-          <div className="gift-bow" />
+      <motion.div
+        animate={{ y: [0, -8, 0] }}
+        transition={{ duration: 2.5, repeat: Infinity }}
+        className="relative h-36 w-40"
+      >
+        {/* Lid */}
+        <div className="absolute left-[-5px] top-5 z-20 h-9 w-[170px] rounded-md border border-rose-200/30 bg-gradient-to-r from-rose-400 to-rose-700 shadow-[0_0_35px_#e8799650]">
+          <div className="absolute left-[75px] top-[-19px] h-7 w-8 rounded-full border-[6px] border-rose-200" />
+          <div className="absolute left-[95px] top-[-19px] h-7 w-8 rounded-full border-[6px] border-rose-200" />
         </div>
-        <div className="gift-body">
-          <div className="gift-ribbon" />
+
+        {/* Box */}
+        <div className="absolute bottom-0 left-2 h-24 w-36 overflow-hidden rounded-b-lg bg-gradient-to-br from-rose-400 via-rose-700 to-[#4e182b] shadow-[0_20px_45px_#e8799630]">
+          <div className="absolute left-[62px] h-full w-10 bg-gradient-to-r from-amber-100 to-amber-300" />
+          <div className="absolute left-0 top-10 h-5 w-full bg-amber-200/90" />
         </div>
-      </div>
-      <span className="gift-caption">OPEN YOUR PRESENT</span>
+      </motion.div>
+
+      <span className="mt-5 text-[10px] tracking-[5px] text-rose-200/80 group-hover:text-rose-100">
+        CLICK TO UNBOX
+      </span>
+      <span className="mt-2 text-xs text-white/30">
+        Your surprise is waiting ♡
+      </span>
     </motion.button>
   );
 }
 
-function App() {
+function Petals() {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      {Array.from({ length: 18 }).map((_, i) => (
+        <motion.span
+          key={i}
+          className="absolute top-[-30px] text-rose-300/70"
+          style={{ left: `${(i * 23) % 100}%` }}
+          animate={{
+            y: ["0vh", "110vh"],
+            x: [0, 35, -25, 10],
+            rotate: [0, 180, 360],
+            opacity: [0, 0.8, 0],
+          }}
+          transition={{
+            duration: 7 + (i % 5),
+            delay: i * 0.5,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        >
+          ❀
+        </motion.span>
+      ))}
+    </div>
+  );
+}
+
+export default function App() {
   const [scene, setScene] = useState("intro");
-  const [musicOn, setMusicOn] = useState(false);
-  const audioRef = useRef(null);
+  const [music, setMusic] = useState(false);
+  const audio = useRef(null);
+  const timer = useRef(null);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const toggleMusic = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio.current) return;
 
-    if (musicOn) {
-      audio.pause();
-      setMusicOn(false);
-    } else {
-      try {
-        await audio.play();
-        setMusicOn(true);
-      } catch {
-        setMusicOn(false);
+    try {
+      if (music) {
+        audio.current.pause();
+        setMusic(false);
+      } else {
+        await audio.current.play();
+        setMusic(true);
       }
+    } catch {
+      setMusic(false);
     }
   };
 
-  const openGift = () => {
+  const openGift = async () => {
     setScene("opening");
 
-    const audio = audioRef.current;
-    if (audio && !musicOn) {
-      audio
+    if (audio.current) {
+      audio.current
         .play()
-        .then(() => setMusicOn(true))
+        .then(() => setMusic(true))
         .catch(() => {});
     }
 
-    setTimeout(() => setScene("reveal"), 1900);
+    timer.current = setTimeout(() => {
+      setScene("reveal");
+    }, 2300);
   };
 
   return (
-    <main className="app">
-      <audio ref={audioRef} src="/audio/soft-piano.mp3" loop preload="auto" />
+    <main className="relative min-h-screen overflow-hidden bg-[#050405] text-white selection:bg-rose-400/30">
+      <audio ref={audio} src="/audio/soft-piano.mp3" loop />
 
+      {/* Ambient background */}
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_center,#26101955,transparent_65%)]" />
+
+      {/* Music */}
       <button
-        className="music-control"
         onClick={toggleMusic}
-        aria-label={musicOn ? "Mute music" : "Play music"}
+        className="fixed right-5 top-5 z-50 flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-3 text-xs text-rose-100/70 backdrop-blur-xl transition hover:bg-white/10 cursor-pointer"
       >
-        {musicOn ? <Volume2 size={19} /> : <VolumeX size={19} />}
-        <span>{musicOn ? "Music on" : "Music off"}</span>
+        {music ? <Volume2 size={16} /> : <VolumeX size={16} />}
+        {music ? "Music on" : "Music off"}
       </button>
 
       <AnimatePresence mode="wait">
+        {/* INTRO */}
         {scene === "intro" && (
           <motion.section
             key="intro"
-            className="scene intro-scene"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.2 }}
+            exit={{ opacity: 0, scale: 1.05, filter: "blur(12px)" }}
+            transition={{ duration: 1 }}
+            className="relative z-10 flex min-h-screen flex-col items-center justify-center px-5 text-center"
           >
             <motion.div
-              className="intro-content"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 1.2 }}
+              transition={{ duration: 1.2, delay: 0.5 }}
+              className="flex flex-col items-center"
             >
-              <span className="eyebrow">A LITTLE SURPRISE FOR YOU</span>
+              <div className="mb-8 flex items-center gap-3 text-[9px] tracking-[6px] text-rose-300/60">
+                <span className="h-px w-8 bg-rose-300/40" />
+                A LITTLE SURPRISE
+                <span className="h-px w-8 bg-rose-300/40" />
+              </div>
 
-              <h1>
-                Hi, <span>Raj...</span>
-              </h1>
+              <motion.h1
+                initial={{ opacity: 0, y: 25 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1, duration: 1.2 }}
+                className="font-serif text-7xl font-light tracking-tight sm:text-8xl md:text-9xl"
+              >
+                Hi, <span className="italic text-rose-300">Raj...</span>
+              </motion.h1>
 
               <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 1.8, duration: 1 }}
+                transition={{ delay: 2, duration: 1 }}
+                className="mt-7 font-serif text-2xl font-light text-rose-100/80 sm:text-3xl"
               >
                 I have a present for you.
               </motion.p>
 
               <motion.p
-                className="sub-message"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 3, duration: 1 }}
+                transition={{ delay: 2.8, duration: 1 }}
+                className="mt-4 text-xs tracking-wider text-white/40"
               >
-                Something special is waiting inside.
+                Something special is waiting inside...
               </motion.p>
 
               <motion.div
-                className="gift-area"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 3.8, duration: 1 }}
+                transition={{ delay: 3.5, duration: 1 }}
               >
-                <GiftBox onOpen={openGift} />
+                <GiftBox onClick={openGift} />
               </motion.div>
 
-              <motion.span
-                className="bottom-note"
+              <motion.div
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 0.6 }}
+                animate={{ opacity: 0.4 }}
                 transition={{ delay: 4.5 }}
+                className="absolute bottom-8 text-[8px] tracking-[5px] text-rose-100"
               >
-                MADE WITH A LITTLE LOVE ♡
-              </motion.span>
+                MADE WITH LOVE ♡
+              </motion.div>
             </motion.div>
           </motion.section>
         )}
 
+        {/* OPENING */}
         {scene === "opening" && (
           <motion.section
             key="opening"
-            className="scene opening-scene"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={{ opacity: 0, scale: 1.2 }}
+            className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#10050b]"
           >
             <motion.div
-              className="light-burst"
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: [0, 1.5, 2.5], opacity: [0, 1, 0] }}
-              transition={{ duration: 1.8 }}
+              initial={{ scale: 0.1, opacity: 0 }}
+              animate={{ scale: 3, opacity: [0, 0.8, 0] }}
+              transition={{ duration: 2.1 }}
+              className="absolute h-52 w-52 rounded-full bg-rose-300 blur-[70px]"
             />
+
             <motion.div
-              className="opening-text"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: [0, 1, 0], y: [15, 0, -15] }}
-              transition={{ duration: 1.7 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: [0, 1, 0], y: [20, 0, -20] }}
+              transition={{ duration: 2 }}
+              className="relative z-10 px-5 text-center font-serif text-3xl italic text-rose-100 sm:text-4xl"
             >
               A little something, just for you...
             </motion.div>
+
+            <Sparkles className="absolute text-rose-200/60" size={30} />
           </motion.section>
         )}
 
+        {/* FLOWER REVEAL */}
         {scene === "reveal" && (
           <motion.section
             key="reveal"
-            className="scene reveal-scene"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.5 }}
+            className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,#351521_0%,#150910_48%,#050405_85%)] px-5 py-16 text-center"
           >
+            <Petals />
+
             <motion.div
-              className="reveal-content"
-              initial={{ opacity: 0, y: 35 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.5, delay: 0.3 }}
+              transition={{ delay: 0.4, duration: 1.2 }}
+              className="relative z-10 flex w-full flex-col items-center"
             >
-              <span className="eyebrow reveal-eyebrow">A BOUQUET FOR YOU</span>
+              <div className="text-[9px] tracking-[6px] text-rose-300/70">
+                A BOUQUET FOR YOU
+              </div>
 
               <motion.div
-                className="bouquet-container"
-                initial={{ scale: 0.3, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
+                initial={{ scale: 0.2, rotate: -10, opacity: 0 }}
+                animate={{ scale: 1, rotate: 0, opacity: 1 }}
                 transition={{
+                  delay: 0.3,
                   type: "spring",
                   stiffness: 65,
-                  damping: 12,
-                  delay: 0.4,
+                  damping: 13,
                 }}
+                className="mt-3 w-[min(390px,90vw)]"
               >
-                <Bouquet />
+                <FlowerBouquet />
               </motion.div>
 
               <motion.h2
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.3, duration: 1 }}
+                transition={{ delay: 1.2 }}
+                className="-mt-4 font-serif text-5xl font-light text-rose-100 sm:text-6xl"
               >
-                Just for you <span>♡</span>
+                Just for you <span className="text-rose-400">♡</span>
               </motion.h2>
 
               <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.8 }}
+                className="mt-4 max-w-sm text-xs leading-7 tracking-wide text-rose-100/50"
               >
                 Some flowers to make your day a little brighter.
+                <br />
+                Because you deserve something beautiful.
               </motion.p>
 
               <motion.div
-                className="sparkle-note"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 2.3 }}
+                className="mt-7 flex items-center gap-3 text-[10px] tracking-[2px] text-rose-300/70"
               >
-                <Sparkles size={15} />
-                A little gift from the heart
-                <Sparkles size={15} />
+                <Heart size={13} />
+                A LITTLE GIFT FROM THE HEART
+                <Heart size={13} />
               </motion.div>
             </motion.div>
-
-            {Array.from({ length: 14 }).map((_, i) => (
-              <motion.span
-                key={i}
-                className="petal"
-                style={{ left: `${(i * 17 + 5) % 100}%` }}
-                initial={{ y: -30, opacity: 0, rotate: 0 }}
-                animate={{
-                  y: "110vh",
-                  opacity: [0, 0.8, 0],
-                  rotate: 360,
-                }}
-                transition={{
-                  duration: 6 + (i % 4),
-                  repeat: Infinity,
-                  delay: i * 0.45,
-                  ease: "linear",
-                }}
-              >
-                ❀
-              </motion.span>
-            ))}
           </motion.section>
         )}
       </AnimatePresence>
     </main>
   );
 }
-
-export default App;
