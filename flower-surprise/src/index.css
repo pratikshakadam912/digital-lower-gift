@@ -1,1 +1,181 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap");
+
 @import "tailwindcss";
+
+/* ================================
+   GLOBAL RESET
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #050405;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: rgba(222, 105, 139, 0.35);
+  color: #fff;
+}
+
+/* ================================
+   TYPOGRAPHY
+================================ */
+
+h1,
+h2,
+h3,
+.serif {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 400;
+}
+
+/* ================================
+   SCROLLBAR
+================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050405;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6f3549;
+  border-radius: 20px;
+}
+
+/* ================================
+   FLOWER ANIMATIONS
+================================ */
+
+.flower-sway {
+  transform-origin: bottom center;
+  animation: flower-sway 5s ease-in-out infinite alternate;
+}
+
+@keyframes flower-sway {
+  0% {
+    transform: rotate(-1deg);
+  }
+
+  100% {
+    transform: rotate(1deg);
+  }
+}
+
+/* ================================
+   PETAL ANIMATIONS
+================================ */
+
+@keyframes petal-float {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.8;
+  }
+
+  90% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ================================
+   GLOW EFFECTS
+================================ */
+
+.golden-glow {
+  box-shadow:
+    0 0 25px rgba(255, 197, 102, 0.2),
+    0 0 70px rgba(255, 197, 102, 0.1);
+}
+
+.pink-glow {
+  box-shadow:
+    0 0 30px rgba(232, 95, 139, 0.2),
+    0 0 80px rgba(232, 95, 139, 0.08);
+}
+
+/* ================================
+   BACKGROUND EFFECTS
+================================ */
+
+.romantic-background {
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(100, 30, 55, 0.2) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(65, 20, 40, 0.15) 0%,
+      transparent 55%
+    ),
+    #050405;
+}
+
+/* ================================
+   ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 600px) {
+  body {
+    overflow-x: hidden;
+  }
+}
