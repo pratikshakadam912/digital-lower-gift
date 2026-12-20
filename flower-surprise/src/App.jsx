@@ -30,7 +30,7 @@ export default function App() {
         shadows
         dpr={[1, 1.5]}
         camera={{
-          position: [0, 1.1, 9],
+          position: [0, 0, 9],
           fov: 36,
         }}
         gl={{
